@@ -6,13 +6,14 @@ class AddLanguages extends AbstractMigration
 {
     public function up(): void
     {
+        // Setting a non-NULL code would expose languages as app translation languages in library/lib/translate.php
         $this->execute(
             '
 INSERT INTO languages
   (id,code,name,seq,rtl)
 VALUES
-  (17,"it","Italian",17,0),
-  (18,"tr","Turkish",18,0);'
+  (17,NULL,"Italian",17,0),
+  (18,NULL,"Turkish",18,0);'
         );
     }
 
