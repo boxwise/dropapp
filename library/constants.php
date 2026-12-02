@@ -298,7 +298,7 @@ $menusToActions = [
     [
         'id' => 158,
         'module' => 'Beneficiaries',
-        'menu' => 'Add beneficiary',
+        'menu' => 'Add beneficiary v2',
         'action' => 'new_add_beneficiary',
         'adminonly' => '0',
         'visible' => '1',
@@ -311,7 +311,7 @@ $menusToActions = [
     [
         'id' => 118,
         'module' => 'Beneficiaries',
-        'menu' => 'Manage beneficiaries',
+        'menu' => 'Manage beneficiaries v2',
         'action' => 'new_manage_beneficiaries',
         'adminonly' => '0',
         'visible' => '1',
