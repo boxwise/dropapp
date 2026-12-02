@@ -22,7 +22,7 @@ final class NewManageBeneficiariesMenu extends AbstractMigration
             UPDATE `cms_functions` SET `title_en` = 'Manage Beneficiaries', `include` = 'people' WHERE `id` = '118';
         ");
         $this->execute("
-            UPDATE `cms_functions` SET `title_en` = 'Add Beneficiary', `include` = 'people_add' WHERE `id` = '118';
+            UPDATE `cms_functions` SET `title_en` = 'Add Beneficiary', `include` = 'people_add' WHERE `id` = '158';
         ");
     }
 }
