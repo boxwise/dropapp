@@ -68,7 +68,6 @@ ORDER BY sr.created DESC', ['camp_id' => $_SESSION['camp']['id'], 'id' => $id]);
 
 if ($data) {
     initlist();
-    listsetting('edit', 'people_edit');
     listsetting('allowcopy', false);
     listsetting('allowmove', false);
     listsetting('allowadd', false);
