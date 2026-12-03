@@ -735,7 +735,7 @@ function updateRolesForBase($baseId, $baseName)
 
     while ($usergroup = db_fetch($result)) {
         // check if the usergroup is based on new standard user groups
-        $regx = '/Base (.*) - (Coordinator|Label Creation|Volunteer|Volunteer) ?(\(Free Shop\)|\(Warehouse\))?/m';
+        $regx = '/Base (.*) - (Coordinator|Label Creation|Volunteer|Volunteer|External Free Shop Checkout) ?(\(Free Shop\)|\(Warehouse\))?/m';
         if (preg_match($regx, (string) $usergroup['label'])) {
             $roleName = trim(preg_split('/-/', (string) $usergroup['label'])[1]);
 
