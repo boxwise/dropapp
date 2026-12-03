@@ -136,14 +136,14 @@ function updateAuth0UserFromDb($userId, $setPwd = false)
     }
 
     $response = $mgmtAPI->users()->update($auth0UserId, $auth0UserData);
-    usleep(200000);
+    usleep(50000);
 
     // user doesn't exist, so try creating it instead
     if (404 === $response->getStatusCode()) {
         $auth0UserData['user_id'] = preg_replace('/auth0\|/', '', $auth0UserId);
         $auth0UserData['password'] = generateSecureRandomString(); // user will need to reset password anyway
         $response = $mgmtAPI->users()->create($settings['auth0_db_connection_id'], $auth0UserData);
-        usleep(200000);
+        usleep(50000);
 
         // the status code will be 201 if the user created successfully
         if (201 !== $response->getStatusCode()) {
@@ -735,7 +735,7 @@ function updateRolesForBase($baseId, $baseName)
 
     while ($usergroup = db_fetch($result)) {
         // check if the usergroup is based on new standard user groups
-        $regx = '/Base (.*) - (Coordinator|Label Creation|Volunteer|Volunteer) ?(\(Free Shop\)|\(Warehouse\))?/m';
+        $regx = '/Base (.*) - (Coordinator|Label Creation|Volunteer|Volunteer|External Free Shop Checkout) ?(\(Free Shop\)|\(Warehouse\))?/m';
         if (preg_match($regx, (string) $usergroup['label'])) {
             $roleName = trim(preg_split('/-/', (string) $usergroup['label'])[1]);
 
@@ -824,7 +824,7 @@ function assignRolesToUser($userId, array $roleIds)
     $mgmtAPI = getAuth0Management($settings);
     // getting current roles for thr users
     $response = $mgmtAPI->users()->getRoles($userId);
-    usleep(200000);
+    usleep(50000);
 
     $removeRolesIds = [];
 
@@ -845,7 +845,7 @@ function assignRolesToUser($userId, array $roleIds)
         if (!HttpResponse::wasSuccessful($response, 204)) {
             throw new Exception($response->getReasonPhrase(), $response->getStatusCode());
         }
-        usleep(200000);
+        usleep(50000);
     }
 
     // assigning the new roles to the users
@@ -854,7 +854,7 @@ function assignRolesToUser($userId, array $roleIds)
     if (!HttpResponse::wasSuccessful($response, 204)) {
         throw new Exception($response->getReasonPhrase(), $response->getStatusCode());
     }
-    usleep(200000);
+    usleep(50000);
 }
 
 /**
