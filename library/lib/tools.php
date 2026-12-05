@@ -52,8 +52,6 @@ function grammarRealign($row)
 
 function showHistory($table, $id)
 {
-    global $translate;
-
     $smarty = new Zmarty();
     $history = [];
 
@@ -96,9 +94,12 @@ function showHistory($table, $id)
             if ('order box made undone' == $change) {
                 $change = 'canceled the order';
             }
+        } // messages that are already human-readable, e.g. "changed weight from 53.00kg to 47.00kg" written by v2
+        elseif (str_starts_with($change, 'changed ')) {
+            // keep as is
         } // old default cases if there exist still old messages that are uncovered by above handling
         elseif (!(is_null($row['to_int']) && is_null($row['to_float']))) {
-            $change = ' changed' + $change;
+            $change = 'changed '.$change;
             if (!is_null($row['from_int'])) {
                 $change .= ' from '.$row['from_int'];
             } elseif (!is_null($row['from_float'])) {
@@ -117,27 +118,9 @@ function showHistory($table, $id)
         $history[] = $row;
     }
 
-    if (!(is_null($row['to_int']) && is_null($row['to_float']))) {
-        $change = ' changed' + $change;
-        if (!is_null($row['from_int'])) {
-            $change .= ' from '.$row['from_int'];
-        } elseif (!is_null($row['from_float'])) {
-            $change .= ' from '.$row['from_float'];
-        }
-        if (!is_null($row['to_int'])) {
-            $change .= ' to '.$row['to_int'];
-        } elseif (!is_null($row['to_float'])) {
-            $change .= ' to '.$row['to_float'];
-        }
-        $change .= '; ';
-    }
-
     $smarty->assign('row', $history);
 
     return $smarty->fetch('cms_form_history.tpl', true);
-    if (!$result->rowCount()) {
-        return $translate['cms_form_history_nodata'];
-    }
 }
 
 function ConvertURL()
