@@ -74,40 +74,6 @@ class formHandler
                         $keys = array_diff($keys, [$key]);
 
                         break;
-
-                    case 'fileselect':
-                        if (in_array('image', $properties) && $value) {
-                            $resizeproperties = ($lan ? $this->post['__'.$lan][$key.'resize'] : $this->post['__'.$key.'resize']);
-                            $aResize = unserialize(str_replace("'", '"', stripslashes((string) $resizeproperties)));
-                            $imageResize = new imageResize();
-
-                            foreach ($aResize as $aResizeItem) {
-                                $aResizeItem['source'] = $_SERVER['DOCUMENT_ROOT'].$value;
-                                $aResizeItem['reltarget'] = $aResizeItem['target'].basename((string) $value);
-                                $aResizeItem['target'] = $_SERVER['DOCUMENT_ROOT'].$aResizeItem['target'].basename((string) $value);
-
-                                // If the file already exists, append the target filename with -1
-                                // This should be in a function that adds -1 as long as the filename exist. (Now only works once)
-                                /*
-                                                                if (file_exists($aResizeItem['target'])) {
-                                                                    $aPathinfo = pathinfo($aResizeItem['target']);
-                                                                    $aResizeItem['target'] = $aPathinfo['dirname'].'/'.$aPathinfo['filename'].'-1.'.$aPathinfo['extension'];
-                                                                    $value = $aResize[0]['target'].$aPathinfo['filename'].'-1.'.$aPathinfo['extension'];
-                                                                }
-                                */
-
-                                if (basename((string) $aResizeItem['source']) != basename((string) $this->post['file_prev'])) {
-                                    $imageResize->setValue('source', $aResizeItem['source']);
-                                    $imageResize->setValue('target', $aResizeItem['target']);
-                                    $imageResize->setValue('resize', $aResizeItem['resize']);
-                                    $imageResize->setValue('scaleup', $aResizeItem['scaleup']);
-                                    $imageResize->setValue('quality', $aResizeItem['quality']);
-                                    $imageResize->imageResize();
-                                }
-                            }
-
-                            break;
-                        }
                 }
             }
 
