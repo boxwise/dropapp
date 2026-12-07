@@ -211,19 +211,22 @@ function isUserInSyncWithAuth0($userId)
             u.id=:id', ['id' => $userId]);
 
     // get active base ids for this user
-    $dbUser['active_base_ids'] = db_simplearray(
-        'SELECT 
-            uc.camp_id 
-         FROM cms_usergroups_camps uc 
-         INNER JOIN camps c ON c.id= uc.camp_id 
-         WHERE uc.cms_usergroups_id=:ugid AND (NOT c.deleted OR c.deleted IS NULL)',
-        ['ugid' => $dbUser['cms_usergroups_id']],
-        false,
-        false
-    );
+    // only if the user exists, otherwise $dbUser would turn from false into an array
+    if ($dbUser) {
+        $dbUser['active_base_ids'] = db_simplearray(
+            'SELECT
+                uc.camp_id
+             FROM cms_usergroups_camps uc
+             INNER JOIN camps c ON c.id= uc.camp_id
+             WHERE uc.cms_usergroups_id=:ugid AND (NOT c.deleted OR c.deleted IS NULL)',
+            ['ugid' => $dbUser['cms_usergroups_id']],
+            false,
+            false
+        );
+    }
 
     $auth0User = getAuth0User($userId);
-    $hasActiveBase = (sizeof($dbUser['active_base_ids']) > 0);
+    $hasActiveBase = $dbUser && sizeof($dbUser['active_base_ids']) > 0;
     $validationResult = [];
 
     if (!$dbUser && !$auth0User) {
