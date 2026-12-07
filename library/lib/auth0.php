@@ -211,19 +211,22 @@ function isUserInSyncWithAuth0($userId)
             u.id=:id', ['id' => $userId]);
 
     // get active base ids for this user
-    $dbUser['active_base_ids'] = db_simplearray(
-        'SELECT 
-            uc.camp_id 
-         FROM cms_usergroups_camps uc 
-         INNER JOIN camps c ON c.id= uc.camp_id 
-         WHERE uc.cms_usergroups_id=:ugid AND (NOT c.deleted OR c.deleted IS NULL)',
-        ['ugid' => $dbUser['cms_usergroups_id']],
-        false,
-        false
-    );
+    // only if the user exists, otherwise $dbUser would turn from false into an array
+    if ($dbUser) {
+        $dbUser['active_base_ids'] = db_simplearray(
+            'SELECT
+                uc.camp_id
+             FROM cms_usergroups_camps uc
+             INNER JOIN camps c ON c.id= uc.camp_id
+             WHERE uc.cms_usergroups_id=:ugid AND (NOT c.deleted OR c.deleted IS NULL)',
+            ['ugid' => $dbUser['cms_usergroups_id']],
+            false,
+            false
+        );
+    }
 
     $auth0User = getAuth0User($userId);
-    $hasActiveBase = (sizeof($dbUser['active_base_ids']) > 0);
+    $hasActiveBase = $dbUser && sizeof($dbUser['active_base_ids']) > 0;
     $validationResult = [];
 
     if (!$dbUser && !$auth0User) {
@@ -239,7 +242,7 @@ function isUserInSyncWithAuth0($userId)
             $validationResult['email'] = ($auth0User['email'] == (preg_match('/\.deleted\.\d+/', (string) $dbUser['email']) ? preg_replace('/\.deleted\.\d+/', '', (string) $dbUser['email']) : $dbUser['email'])) ? 'true' : 'false';
             $validationResult['name'] = ($auth0User['name'] == $dbUser['naam']) ? 'true' : 'false';
             $validationResult['usergroup_id'] = ($auth0User['app_metadata']['usergroup_id'] == $dbUser['cms_usergroups_id'] || null == $dbUser['cms_usergroups_id']) ? 'true' : 'false';
-            $validationResult['organisation_id'] = ($auth0User['app_metadata']['organisation_id'] == $dbUser['organisation_id'] || null == $dbUser['cms_organisation_id']) ? 'true' : 'false';
+            $validationResult['organisation_id'] = ($auth0User['app_metadata']['organisation_id'] == $dbUser['organisation_id'] || null == $dbUser['organisation_id']) ? 'true' : 'false';
         }
 
         // Convert Auth0 base IDs to int
