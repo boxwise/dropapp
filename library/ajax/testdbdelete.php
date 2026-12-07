@@ -10,9 +10,10 @@ $return = 'true';
 // Test if user is a testusers and the database is a dev database
 if (!(in_array($settings['db_database'], $devdbs) && in_array($_SESSION['user']['email'], $testusers))) {
     $msg = 'You do not have access to delete test data!';
-    trigger_error($msg, E_USER_WARNING);
+trigger_error($msg, E_USER_WARNING);
 
     $return = 'false';
+    echo $return;
 } else {
     $ids = [];
     // get ids of user by emails
