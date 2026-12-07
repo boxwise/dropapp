@@ -262,7 +262,7 @@ function isUserInSyncWithAuth0($userId)
         }
 
         $false_key = array_search('false', $validationResult);
-        $has_valid_attributes = !$false_key;
+        $has_valid_attributes = false === $false_key;
     } elseif ($dbUser && $auth0User && !$hasActiveBase) {
         // check if deleted user without active base is in sync with Auth0
         if ('0000-00-00 00:00:00' != $dbUser['deleted'] && !is_null($dbUser['deleted'])) {
@@ -275,7 +275,7 @@ function isUserInSyncWithAuth0($userId)
             $validationResult['usergroup_id'] = ($auth0User['app_metadata']['usergroup_id'] == $dbUser['cms_usergroups_id'] || null == $dbUser['cms_usergroups_id']) ? 'true' : 'false';
         }
         $false_key = array_search('false', $validationResult);
-        $has_valid_attributes = !$false_key;
+        $has_valid_attributes = false === $false_key;
     }
 
     if (!$has_valid_attributes) {
