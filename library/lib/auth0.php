@@ -352,9 +352,10 @@ function isUserInSyncWithAuth0($userId)
                 $messageAppendix = ' User is not an admin in DB, but in Auth0!';
                 $has_valid_roles = false;
             }
+        } else {
+            $messageAppendix = ' No Roles were associated in DB!';
+            $has_valid_roles = false;
         }
-        $messageAppendix = ' No Roles were associated in DB!';
-        $has_valid_roles = false;
     } elseif ($dbUserRoles && !$auth0UserRoles) {
         $messageAppendix = ' No Roles were associated in Auth0!';
         $has_valid_roles = false;
