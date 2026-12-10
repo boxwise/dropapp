@@ -78,7 +78,7 @@ class formHandler
                     case 'fileselect':
                         if (in_array('image', $properties) && $value) {
                             $resizeproperties = ($lan ? $this->post['__'.$lan][$key.'resize'] : $this->post['__'.$key.'resize']);
-                            $aResize = unserialize(str_replace("'", '"', stripslashes((string) $resizeproperties)));
+                            $aResize = unserialize(str_replace("'", '"', stripslashes((string) $resizeproperties)), ['allowed_classes' => false]);
                             $imageResize = new imageResize();
 
                             foreach ($aResize as $aResizeItem) {
