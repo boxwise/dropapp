@@ -57,6 +57,4 @@ aggregation of `camp_id`-columns in `cms_usergroup_camps` table. OPTIONAL, not f
 A user is a God Admin if they have the "Boxtribute God" role assigned. For these users, the `is_admin`-column in `cms_users` table equals 1.
 
 ## Auth0 re-seeding
-If you want to re-seed the users in Auth0, start the dropapp-php server and call in any Browser the following script.
-
-              http://localhost:8100/reseed-auth0.php
+If you want to re-seed the users in Auth0 and/or connect new bases and organisations from the seed to Auth0 and populate the `cms_*` db tables, open a browser and request `http://localhost:8100/cron/reseed-auth0.php` (`init.sql` must contain the new bases; make sure you have the DB docker image reset before)
