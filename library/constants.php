@@ -45,7 +45,7 @@ $menusToActions = [
     [
         'id' => 92,
         'module' => 'Tokens',
-        'menu' => 'Give credit to all v2',
+        'menu' => 'Give credit <span>to</span> all v2',
         'action' => 'give2all',
         'adminonly' => '0',
         'visible' => '1',
