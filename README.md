@@ -19,47 +19,47 @@ If you are interested in being part of this project, write us at [jointheteam@bo
 
 ### Preparation for Installation
 
-- Install [Docker](https://www.docker.com/products/docker-desktop)
-- Install [PHP 8.4 or later](https://www.php.net/downloads.php).
-- Install ['composer'](https://getcomposer.org/doc/00-intro.md) (we suggest making it available globally)
-- Ensure you have the `mbstring`, `curl`, `mysql` and `xdebug` PHP extensions (matching the php version you installed) installed. On Ubuntu:
+You can run an installation fully based on Docker (**RECOMMENDED**), or a hybrid installation with libraries and tools installed onto your local system.
+In either case, install [Docker](https://www.docker.com/products/docker-desktop) and clone the repo.
 
-       apt install php-curl php-mbstring php-mysql php-xdebug
+#### Hybrid setup
 
-### How do I get set up?
+1.  Install [PHP 8.4 or later](https://www.php.net/downloads.php).
 
-1.  Clone this repo. If you're running Ubuntu, you may need to set write permissions to the templates folder for Docker.
+2.  Install ['composer'](https://getcomposer.org/doc/00-intro.md) (we suggest making it available globally)
 
-    git clone https://github.com/boxwise/dropapp
+3.  Ensure you have the `mbstring`, `curl`, `mysql` and `xdebug` PHP extensions (matching the php version you installed) installed. On Debian-based systems: `apt install php-curl php-mbstring php-mysql php-xdebug`
 
-2.  You can install the required dependencies then using
+4.  Install the required dependencies then using `composer install`
 
-    composer install
+5.  Run `docker compose build web`
 
-3.  To configure the app, copy `/library/config.php.default` and remove the `.default` in the filename. Then fill the Auth0 credentials from the Auth0 client. Please check [docs/auth0.md](docs/auth0.md) for further information regarding Auth0.
+6.  Continue with the steps of the Docker-based setup
 
-4.  To run the application, we assume you have Docker installed. You can then run:
+7.  Alternatively, you can run using the PHP development server via `php -S localhost:8000 gcloud-entry.php`
 
-       docker compose up
+#### Docker-based setup
 
-    Alternatively, you can run using the PHP development server
+1.  Run `docker compose build web`
 
-        php -S localhost:8000 gcloud-entry.php
+2.  To configure the app, copy `/library/config.php.default` and remove the `.default` in the filename. Then fill the Auth0 credentials from the Auth0 client. Please check [docs/auth0.md](docs/auth0.md) for further information regarding Auth0.
 
-5.  Please access the docker container, create the folder for the compiled smarty templates and give access to the container PHP user to write to the folder
+3.  Run a shell in the container, create the folder for the compiled smarty templates and give write access to the container PHP user
 
         docker compose exec web sh
         mkdir -p /var/www/html/templates/templates_c
         chown -R www-data:www-data /var/www/html/templates/templates_c
         chmod -R 775 /var/www/html/templates/templates_c
 
-6.  To initialize the database for the first time, you should run this command to create the schema:
+4.  Run `docker compose up` and visit `http://localhost:8100`
 
-        vendor/bin/phinx migrate -e development
+#### Database setup
 
-    The database seed `db/init.sql` is generated in v2 and copied from there.
+To initialize the database for the first time, you should run this command to create the schema:
 
-7.  If you want to connect new bases and organisations from the seed to Auth0 and populate the `cms_*` db tables, open a browser and request `http://localhost:8100/cron/reseed-auth0.php` (`init.sql` must contain the new bases; make sure you have the DB docker image reset before)
+    vendor/bin/phinx migrate -e development
+
+The database seed `db/init.sql` is generated in v2 and copied from there.
 
 ### Accessing the app
 
