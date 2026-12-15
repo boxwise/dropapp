@@ -1,0 +1,51 @@
+# Version control and CI
+.git
+.github
+.circleci
+.codeql
+.gitignore
+.gcloudignore
+
+# Local tooling and editor artifacts
+.aider*
+.vscode
+.idea
+.DS_Store
+tags
+.php-cs-fixer.cache
+.phpunit.result.cache
+
+# Docker files (the compose file mounts these from the host, not the build context)
+.docker
+docker-compose.yml
+.dockerignore
+
+# Dependencies rebuilt inside the image
+vendor
+node_modules
+
+# Secrets and local config (never bake these into an image)
+.env
+.env.*
+library/config.php
+library/config.php.*
+!library/config.php.default
+cypress.env.json
+
+# Runtime data and generated output
+uploads/*
+!uploads/.gitkeep
+templates/templates_c/*
+error_log
+db/queries/*.csv
+db/init.sql
+phpmyadmin
+
+# Tests, docs and build helpers not needed at runtime
+cypress
+cypress.config.js
+docs
+pdf
+*.md
+build.php
+phinx.yml

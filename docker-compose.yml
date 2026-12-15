@@ -11,10 +11,13 @@ services:
     ports:
       - "9906:3306"
   web:
-    build: .docker/php 
+    build:
+      context: .
+      dockerfile: .docker/php/Dockerfile
     depends_on:
       - db_mysql
     volumes:
+      - /var/www/html/vendor
       - .:/var/www/html/
       - ./.docker/php/dropapp.conf:/etc/apache2/sites-available/000-default.conf
       - ./.docker/php/xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
