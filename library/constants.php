@@ -45,7 +45,7 @@ $menusToActions = [
     [
         'id' => 92,
         'module' => 'Tokens',
-        'menu' => 'Give tokens <span>to</span> all',
+        'menu' => 'Give credit <span>to</span> all v2',
         'action' => 'give2all',
         'adminonly' => '0',
         'visible' => '1',
@@ -188,19 +188,6 @@ $menusToActions = [
         ],
     ],
     [
-        'id' => 102,
-        'module' => 'Report',
-        'menu' => 'Fancy graphs (<span>beta</span>)',
-        'action' => 'fancygraphs',
-        'adminonly' => '0',
-        'visible' => '1',
-        'allusers' => '0',
-        'allcamps' => '0',
-        'action_permission' => [
-            'view_beneficiary_graph',
-        ],
-    ],
-    [
         'id' => 167,
         'module' => 'Report',
         'menu' => 'Dashboard v2 (<span>beta</span>)',
@@ -311,8 +298,8 @@ $menusToActions = [
     [
         'id' => 158,
         'module' => 'Beneficiaries',
-        'menu' => 'Add beneficiary',
-        'action' => 'people_add',
+        'menu' => 'Add beneficiary v2',
+        'action' => 'new_add_beneficiary',
         'adminonly' => '0',
         'visible' => '1',
         'allusers' => '0',
@@ -324,8 +311,8 @@ $menusToActions = [
     [
         'id' => 118,
         'module' => 'Beneficiaries',
-        'menu' => 'Manage beneficiaries',
-        'action' => 'people',
+        'menu' => 'Manage beneficiaries v2',
+        'action' => 'new_manage_beneficiaries',
         'adminonly' => '0',
         'visible' => '1',
         'allusers' => '0',

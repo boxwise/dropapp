@@ -69,10 +69,6 @@ if ('db' === $_GET['action']) {
 
     // this notifies us when a new installation of the Drop App is made
     if (!isset($settings['installed'])) {
-        foreach ($_SERVER as $key => $value) {
-            $mail .= $key.' -> '.$value.'<br />';
-        }
-        $result = sendmail('admin@boxtribute.org', 'admin@boxtribute.org', 'New installation of Boxtribute', $mail);
         db_query('INSERT INTO settings (category_id, type, code, description_en, value) VALUES (1,"text","installed","Date and time of installation and first run",NOW())');
     }
 
@@ -104,7 +100,7 @@ if ('auth0_check_synk' === $_GET['action']) {
     $users = getAllUsers($query);
     foreach ($users as $user) {
         if (!in_array($user['email'], $db_users)) {
-            trigger_error('Not-Blocked User with id '.$user['user_id'].' exists in Auth0, but not in DB.', E_USER_ERROR);
+            trigger_error('Not-Blocked User with id '.$user['user_id'].' exists in Auth0, but not in DB.', E_USER_WARNING);
         }
     }
 }

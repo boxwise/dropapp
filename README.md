@@ -15,12 +15,14 @@ We have evolved the app to now be centrally hosted so we can offer the product t
 
 If you are interested in being part of this project, write us at [jointheteam@boxtribute.org](mailto:jointheteam@boxtribute.org)! You can also check out our [website](https://www.boxtribute.org/#join) for more details about the kind of help we need on this project.
 
+## Developer instructions and info
+
 ### Preparation for Installation
 
 - Install [Docker](https://www.docker.com/products/docker-desktop)
-- Install [PHP 8.2 or later](https://www.php.net/downloads.php).
+- Install [PHP 8.4 or later](https://www.php.net/downloads.php).
 - Install ['composer'](https://getcomposer.org/doc/00-intro.md) (we suggest making it available globally)
-- Ensure you have the `mbstring`, `curl`, `mysql` and `xdebug` PHP extensions (fiiting the php version you installed) installed. On Ubuntu:
+- Ensure you have the `mbstring`, `curl`, `mysql` and `xdebug` PHP extensions (matching the php version you installed) installed. On Ubuntu:
 
        apt install php-curl php-mbstring php-mysql php-xdebug
 
@@ -57,13 +59,13 @@ If you are interested in being part of this project, write us at [jointheteam@bo
 
     The database seed `db/init.sql` is generated in v2 and copied from there.
 
-7.  Request `http://localhost:8100/cron/reseed-auth0.php` to populate the `cms_usergroups_roles` db table to have your users in the db in sync with auth0.
+7.  If you want to connect new bases and organisations from the seed to Auth0 and populate the `cms_*` db tables, open a browser and request `http://localhost:8100/cron/reseed-auth0.php` (`init.sql` must contain the new bases; make sure you have the DB docker image reset before)
 
 ### Accessing the app
 
 Once the docker containers are running the app is accessible at http://localhost:8100/
 
-After this you should be able to login to the app using the password Browser_tests and one of the following emails:
+After this you should be able to login to the app using the password `Browser_tests` and one of the following emails:
 
 - some.admin@boxtribute.org (God User)
 
@@ -209,8 +211,18 @@ All tests in `cypress/integrations` should be found and can be directly executed
 We experienced before that tests can fail in CircleCI, but not in the local environment. The main reason for it is that Cypress is usually executing the commands slower in a local dev environment.
 Therefore, a few additional guidelines when writing test:
 
-- When you want to execute a redirect, e.g. example by clicking a button or tab, please add an assertion after the click, e.g. of the url `cy.url().should('include', 'people_deactivated')`. Due to this assertion cypress will definitely wait until the redirect is executed.
+- When you want to execute a redirect, e.g. by clicking a button or tab, please add an assertion after the click, e.g. of the url `cy.url().should('include', 'people_deactivated')`. Due to this assertion cypress will definitely wait until the redirect is executed.
 - Only if you use `cy.visit()` you can be sure that the cypress test wait until a page is fully loaded. Therefore, try to navigate as much as possible with `cy.visit()`.
+
+## DevOps
+
+### Release new version
+
+1. `git checkout production`
+1. `git pull origin production --tags`
+1. `git pull origin master --no-rebase`
+1. For the deploy to the demo environment: `git push origin production`
+1. For the deploy to the production environment: `git tag -s v1.X.Y -m v1.X.Y` (bump X if DB migration involved) and `git push origin production --tags`
 
 ### Notes for setting up an Auth0 tenant
 
@@ -219,7 +231,7 @@ If you are setting up a new Auth0 tenant, we require access to the Auth0 Managem
 - Under 'APIs' select Auth0 Management API, go to 'Machine to Machine Applications' and enable access
 - Grant scopes for read/update/delete/create users and users_app_metadata.
 
-### Contribution guidelines
+## Contribution guidelines
 
 You gotta be awesome and kind.
 For everything else, please see our [contribution guidelines](https://github.com/boxwise/dropapp/blob/master/CONTRIBUTING.md)
@@ -228,6 +240,6 @@ For everything else, please see our [contribution guidelines](https://github.com
 
 Drop us an email to hello@boxtribute.org!
 
-### License
+## License
 
 See the [LICENSE](./LICENSE) file for license rights and limitations (Apache 2.0).

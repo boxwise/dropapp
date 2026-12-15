@@ -96,9 +96,11 @@ function showHistory($table, $id)
             if ('order box made undone' == $change) {
                 $change = 'canceled the order';
             }
+        } // already readable messages, e.g. "changed weight from 53.00kg to 47.00kg"
+        elseif (str_starts_with($change, 'changed ')) {
         } // old default cases if there exist still old messages that are uncovered by above handling
         elseif (!(is_null($row['to_int']) && is_null($row['to_float']))) {
-            $change = ' changed' + $change;
+            $change = 'changed '.$change;
             if (!is_null($row['from_int'])) {
                 $change .= ' from '.$row['from_int'];
             } elseif (!is_null($row['from_float'])) {

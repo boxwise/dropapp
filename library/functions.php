@@ -111,7 +111,7 @@ function shouldIdentifyUserToAnalytics()
 }
 
 // returns true if the current user is allowed to give drops (he is allowed when his usergroup has access to Give Drops to all function)
-function allowgivedrops()
+function allowGiveDrops()
 {
     return $_SESSION['user']['is_admin'] || db_value('SELECT id FROM cms_functions AS f, cms_usergroups_functions AS uf WHERE uf.cms_functions_id = f.id AND f.include = "give2all" AND uf.cms_usergroups_id = :usergroup', ['usergroup' => $_SESSION['usergroup']['id']]);
 }
@@ -240,20 +240,6 @@ function get_text_color($hexColor)
 
     // if not, return white color.
     return '#FFFFFF';
-}
-
-function mobile_distro_check($locationType, $mobile = true)
-{
-    if ('Warehouse' !== $locationType) {
-        $userMessage = 'You cannot access this box. Please report this to your coordinator.';
-        $sentryMessage = 'The user tries to edit a box belonging to a distribution event through dropapp.';
-        if ($mobile) {
-            trigger_error($sentryMessage, E_USER_ERROR);
-            redirect('?warning=1&message='.$userMessage);
-        } else {
-            throw new Exception($userMessage, 403);
-        }
-    }
 }
 
 function v2_forward($base_url, $route)

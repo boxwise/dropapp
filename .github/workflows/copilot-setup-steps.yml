@@ -32,7 +32,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           extensions: pdo_mysql, exif, gd
 
       - name: Cache Composer dependencies
@@ -63,7 +63,7 @@ jobs:
       - name: Start MySQL database
         run: |
           docker compose up -d db_mysql
-          sleep 10
+          sleep 20
 
       - name: Run DB migrations
         run: |
