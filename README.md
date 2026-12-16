@@ -87,8 +87,9 @@ CircleCI will _fail_ your Pull-Request if there is any code requiring linting fi
 If you're using VSCode, the `vscode-php-cs-fixer` extension will be suggested automatically and apply
 auto format on save.
 
-Alternatively, you can run
+Alternatively, you can run one of
 
+     docker compose exec web vendor/bin/php-cs-fixer fix
      php vendor/friendsofphp/php-cs-fixer/php-cs-fixer fix
 
 in the root manually.
