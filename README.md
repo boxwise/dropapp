@@ -28,7 +28,7 @@ In either case, install [Docker](https://www.docker.com/products/docker-desktop)
 
 2.  Install [composer](https://getcomposer.org/doc/00-intro.md) (we suggest making it available globally)
 
-3.  Ensure you have the `mbstring`, `curl`, `mysql` and `xdebug` PHP extensions (matching the php version you installed) installed. On Debian-based systems: `apt install php-curl php-mbstring php-mysql php-xdebug`
+3.  Ensure you have the `mbstring`, `curl`, `mysql` and `xdebug` PHP extensions (matching the PHP version you installed) installed. On Debian-based systems: `apt install php-curl php-mbstring php-mysql php-xdebug`
 
 4.  Install the required dependencies then using `composer install`
 
@@ -126,7 +126,7 @@ If you want to connect to the MySQL server from your host machine, first execute
 
     docker compose exec db_mysql mysql -u root -p -D dropapp_dev
 
-The mysql server in your docker container is also reachable on port 9906 of your localhost
+The MySQL server in your docker container is also reachable on port 9906 of your localhost
 
     mysql --host=127.0.0.1 --port=9906 -u root -p
 
