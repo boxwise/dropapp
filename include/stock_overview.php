@@ -257,8 +257,9 @@ if (!$ajax) {
         if ($product && isset($productIds[$product])) {
             $filterParams[] = 'product_ids='.$productIds[$product];
         }
-        if ($gender) {
-            $filterParams[] = 'gender_ids='.$gender;
+        $genderFilter = $gender ?: ($_SESSION['filter2']['stock_overview'] ?? null);
+        if ($genderFilter) {
+            $filterParams[] = 'gender_ids='.$genderFilter;
         }
         if ($size) {
             $filterParams[] = 'size_ids='.$size;
