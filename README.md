@@ -26,46 +26,27 @@ In either case, install [Docker](https://www.docker.com/products/docker-desktop)
 
 1.  Install [PHP 8.4 or later](https://www.php.net/downloads.php).
 
-2.  Install ['composer'](https://getcomposer.org/doc/00-intro.md) (we suggest making it available globally)
+2.  Install [composer](https://getcomposer.org/doc/00-intro.md) (we suggest making it available globally)
 
 3.  Ensure you have the `mbstring`, `curl`, `mysql` and `xdebug` PHP extensions (matching the php version you installed) installed. On Debian-based systems: `apt install php-curl php-mbstring php-mysql php-xdebug`
 
 4.  Install the required dependencies then using `composer install`
 
-5.  Run `docker compose build web`
+5.  Continue with the steps of the Docker-based setup
 
-6.  Continue with the steps of the Docker-based setup
-
-7.  Alternatively, you can run using the PHP development server via `php -S localhost:8000 gcloud-entry.php`
+6.  You can run using the PHP development server via `php -S localhost:8000 gcloud-entry.php`
 
 #### Docker-based setup
 
-1.  Run `docker compose build web`
+1.  To configure the app, run `cp library/config.php.default library/config.php`. Then fill the Auth0 credentials from the Auth0 client. Please check [docs/auth0.md](docs/auth0.md) for further information regarding Auth0.
 
-2.  To configure the app, copy `/library/config.php.default` and remove the `.default` in the filename. Then fill the Auth0 credentials from the Auth0 client. Please check [docs/auth0.md](docs/auth0.md) for further information regarding Auth0.
-
-3.  Run a shell in the container, create the folder for the compiled smarty templates and give write access to the container PHP user
-
-        docker compose exec web sh
-        mkdir -p /var/www/html/templates/templates_c
-        chown -R www-data:www-data /var/www/html/templates/templates_c
-        chmod -R 775 /var/www/html/templates/templates_c
-
-4.  Run `docker compose up` and visit `http://localhost:8100`
-
-#### Database setup
-
-To initialize the database for the first time, you should run this command to create the schema:
-
-    vendor/bin/phinx migrate -e development
-
-The database seed `db/init.sql` is generated in v2 and copied from there.
+2.  Run `docker compose up` and visit `http://localhost:8100`
 
 ### Accessing the app
 
-Once the docker containers are running the app is accessible at http://localhost:8100/
+Once the docker containers are running the app is accessible at `http://localhost:8100`.
 
-After this you should be able to login to the app using the password `Browser_tests` and one of the following emails:
+You should be able to login to the app using the password `Browser_tests` and one of the following emails:
 
 - some.admin@boxtribute.org (God User)
 
@@ -135,6 +116,8 @@ Enter the address in `docker-compose.yaml` here:
 You might also check your firewall if the port 9003 is open.
 
 ### Database and migrations
+
+The database seed `db/init.sql` is [generated in v2](https://github.com/boxwise/boxtribute/blob/8b46d53287cb698df9141fe01f07ba0e0b819843/back/boxtribute_server/cron/reseed_db.py) and copied from there.
 
 #### Command-line access
 
