@@ -158,9 +158,6 @@ if ($data['taglabels']) {
     }
 }
 
-if ($id) {
-    mobile_distro_check($data['locationType'], false);
-}
 verify_campaccess_location($data['location_id']);
 
 if (!$id) {
