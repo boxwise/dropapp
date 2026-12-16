@@ -24,7 +24,6 @@ services:
       - ./.docker/php/error_reporting.ini:/usr/local/etc/php/conf.d/error_reporting.ini
     ports:
       - "8100:80"
-      - "9003:9003"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
