@@ -11,9 +11,6 @@
     <script src="/assets/js/custom.js?v=14"></script> 
     <script src="/assets/js/shoppingCart.js?v=2"></script>    
 
-	  {if $smarty.session.user}
-      {include file="freshdesk.tpl"}
-    {/if}
     {if $notification}
       {literal}
       <script language="javascript">
