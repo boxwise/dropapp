@@ -11,16 +11,16 @@
 <script>
   window.onload = function() {ldelim}
     FreshworksWidget('prefill','ticketForm', {ldelim}	
-      name: '{$smarty.session.user.naam}',
-      email: '{$smarty.session.user.email}',
+      name: '{$smarty.session.user.naam|escape:'javascript' nofilter}',
+      email: '{$smarty.session.user.email|escape:'javascript' nofilter}',
       custom_fields: {ldelim} 
-        url: '{$smarty.server.REQUEST_URI}',
+        url: '{$smarty.server.REQUEST_URI|escape:'javascript' nofilter}',
         user_id: '{$smarty.session.user.id}',
         organisation_id: '{$smarty.session.organisation.id}', 
-        organisation_label: '{$smarty.session.organisation.label}',
+        organisation_label: '{$smarty.session.organisation.label|escape:'javascript' nofilter}',
         {if $smarty.session.usergroup.id}
           usergroup_id: '{$smarty.session.usergroup.id}', 
-          usergroup_label: '{$smarty.session.usergroup.label}',
+          usergroup_label: '{$smarty.session.usergroup.label|escape:'javascript' nofilter}',
         {/if}
       {rdelim},
     {rdelim});

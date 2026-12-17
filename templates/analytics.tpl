@@ -2,7 +2,7 @@
 <script>
     const heapProjectId = {($smarty.server.HTTP_HOST == 'app.boxtribute.org') ? '1677886010' : '17989829' };
     const userId = "{$smarty.session.user.id}";
-    const organisationId = "{$smarty.session.organisation.label}";
+    const organisationId = "{$smarty.session.organisation.label|escape:'javascript' nofilter}";
     const isAdmin = "{$smarty.session.user.is_admin}";
 
     {literal}

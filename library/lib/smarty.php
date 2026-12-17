@@ -5,11 +5,6 @@ use Smarty\Smarty;
 
 class Zmarty extends Smarty
 {
-    /**
-     * @var bool
-     */
-    public $escape_html_default;
-
     public function __construct()
     {
         global $settings, $translate, $lan;
@@ -31,8 +26,8 @@ class Zmarty extends Smarty
             $this->debugging = true;
         }
 
-        // Updated for Smarty 5.x compatibility
-        $this->escape_html_default = true; // Changed from escape_html
+        // escape all output by default (Smarty 5 property is still called escape_html)
+        $this->setEscapeHtml(true);
         $this->merge_compiled_includes = true;
         $this->setCompileDir(__DIR__.'/../../templates/templates_c');
         $this->setTemplateDir(__DIR__.'/../../templates');
