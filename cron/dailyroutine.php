@@ -89,7 +89,7 @@ if ('auth0_inactive_users' === $_GET['action'] || 'auth0_active_users' === $_GET
     $db_users = db_query($query);
     while ($db_user = db_fetch($db_users)) {
         isUserInSyncWithAuth0($db_user['id']);
-        usleep(500000);
+        usleep(250000);
     }
 }
 
