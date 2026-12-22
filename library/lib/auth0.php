@@ -197,7 +197,7 @@ function updateAuth0Password($userId, $password)
  */
 function isUserInSyncWithAuth0($userId)
 {
-    $return_value = true;
+    $has_valid_attributes = false;
 
     $dbUser = db_row('
         SELECT 
@@ -211,23 +211,26 @@ function isUserInSyncWithAuth0($userId)
             u.id=:id', ['id' => $userId]);
 
     // get active base ids for this user
-    $dbUser['active_base_ids'] = db_simplearray(
-        'SELECT 
-            uc.camp_id 
-         FROM cms_usergroups_camps uc 
-         INNER JOIN camps c ON c.id= uc.camp_id 
-         WHERE uc.cms_usergroups_id=:ugid AND (NOT c.deleted OR c.deleted IS NULL)',
-        ['ugid' => $dbUser['cms_usergroups_id']],
-        false,
-        false
-    );
+    // only if the user exists, otherwise $dbUser would turn from false into an array
+    if ($dbUser) {
+        $dbUser['active_base_ids'] = db_simplearray(
+            'SELECT
+                uc.camp_id
+             FROM cms_usergroups_camps uc
+             INNER JOIN camps c ON c.id= uc.camp_id
+             WHERE uc.cms_usergroups_id=:ugid AND (NOT c.deleted OR c.deleted IS NULL)',
+            ['ugid' => $dbUser['cms_usergroups_id']],
+            false,
+            false
+        );
+    }
 
     $auth0User = getAuth0User($userId);
-    $hasActiveBase = (sizeof($dbUser['active_base_ids']) > 0);
+    $hasActiveBase = $dbUser && sizeof($dbUser['active_base_ids']) > 0;
     $validationResult = [];
 
     if (!$dbUser && !$auth0User) {
-        $return_value = true;
+        $has_valid_attributes = true;
     } elseif ($dbUser && $auth0User && $hasActiveBase) {
         $validationResult['id'] = ($auth0User['identities'][0]['user_id'] == $userId) ? 'true' : 'false';
         // deleted user no longer has name/email/usergroup/organisation/base
@@ -239,7 +242,7 @@ function isUserInSyncWithAuth0($userId)
             $validationResult['email'] = ($auth0User['email'] == (preg_match('/\.deleted\.\d+/', (string) $dbUser['email']) ? preg_replace('/\.deleted\.\d+/', '', (string) $dbUser['email']) : $dbUser['email'])) ? 'true' : 'false';
             $validationResult['name'] = ($auth0User['name'] == $dbUser['naam']) ? 'true' : 'false';
             $validationResult['usergroup_id'] = ($auth0User['app_metadata']['usergroup_id'] == $dbUser['cms_usergroups_id'] || null == $dbUser['cms_usergroups_id']) ? 'true' : 'false';
-            $validationResult['organisation_id'] = ($auth0User['app_metadata']['organisation_id'] == $dbUser['organisation_id'] || null == $dbUser['cms_organisation_id']) ? 'true' : 'false';
+            $validationResult['organisation_id'] = ($auth0User['app_metadata']['organisation_id'] == $dbUser['organisation_id'] || null == $dbUser['organisation_id']) ? 'true' : 'false';
         }
 
         // Convert Auth0 base IDs to int
@@ -262,7 +265,7 @@ function isUserInSyncWithAuth0($userId)
         }
 
         $false_key = array_search('false', $validationResult);
-        $return_value = !$false_key;
+        $has_valid_attributes = false === $false_key;
     } elseif ($dbUser && $auth0User && !$hasActiveBase) {
         // check if deleted user without active base is in sync with Auth0
         if ('0000-00-00 00:00:00' != $dbUser['deleted'] && !is_null($dbUser['deleted'])) {
@@ -275,13 +278,11 @@ function isUserInSyncWithAuth0($userId)
             $validationResult['usergroup_id'] = ($auth0User['app_metadata']['usergroup_id'] == $dbUser['cms_usergroups_id'] || null == $dbUser['cms_usergroups_id']) ? 'true' : 'false';
         }
         $false_key = array_search('false', $validationResult);
-        $return_value = !$false_key;
-    } elseif ((!$dbUser || $auth0User) && ($dbUser || !$auth0User)) {
-        $return_value = false;
+        $has_valid_attributes = false === $false_key;
     }
 
-    if (!$return_value) {
-        trigger_error('User with id '.$userId.' is out of sync between DB and Auth0 '.($false_key ? 'at '.$false_key : ''), E_USER_ERROR);
+    if (!$has_valid_attributes) {
+        trigger_error('User with id '.$userId.' is out of sync between DB and Auth0 '.($false_key ? 'at '.$false_key : ''), E_USER_WARNING);
     }
 
     $dbUserRoles = db_array('
@@ -293,12 +294,13 @@ function isUserInSyncWithAuth0($userId)
                 ugr.cms_usergroups_id=:userGroupsId', ['userGroupsId' => $dbUser['cms_usergroups_id']]);
 
     $auth0UserRoles = getUserAssignedRoles($userId);
+    $has_valid_roles = false;
 
     $messageAppendix = '';
     if (!$dbUserRoles && !$auth0UserRoles) {
-        $return_value = true;
+        $has_valid_roles = true;
     } elseif ($dbUserRoles && $auth0UserRoles) {
-        $return_value = true;
+        $has_valid_roles = true;
         $dbRoles = [];
         $auth0Roles = [];
         $auth0BasesInRoles = [];
@@ -327,7 +329,7 @@ function isUserInSyncWithAuth0($userId)
                 $messageAppendix .= ' Role ID '.$item.',';
             }
             $messageAppendix .= ' is associated in DB, but not in Auth0.';
-            $return_value = false;
+            $has_valid_roles = false;
         }
 
         if ((bool) $auth0RolesNotInDB) {
@@ -335,7 +337,7 @@ function isUserInSyncWithAuth0($userId)
                 $messageAppendix .= ' Role ID '.$item.',';
             }
             $messageAppendix .= ' is associated in Auth0, but not in DB.';
-            $return_value = false;
+            $has_valid_roles = false;
         }
 
         if ((bool) $auth0BasesInRolesNotInDB) {
@@ -343,29 +345,30 @@ function isUserInSyncWithAuth0($userId)
                 $messageAppendix .= ' Base ID '.$item.',';
             }
             $messageAppendix .= ' is associated in Auth0 by the Roles, but not in DB.';
-            $return_value = false;
+            $has_valid_roles = false;
         }
     } elseif (!$dbUserRoles && $auth0UserRoles) {
         if ('boxtribute_god' == $auth0UserRoles[0]['name']) {
             if ($dbUser['is_admin']) {
-                $return_value = true;
+                $has_valid_roles = true;
             } else {
                 $messageAppendix = ' User is not an admin in DB, but in Auth0!';
-                $return_value = false;
+                $has_valid_roles = false;
             }
+        } else {
+            $messageAppendix = ' No Roles were associated in DB!';
+            $has_valid_roles = false;
         }
-        $messageAppendix = ' No Roles were associated in DB!';
-        $return_value = false;
     } elseif ($dbUserRoles && !$auth0UserRoles) {
         $messageAppendix = ' No Roles were associated in Auth0!';
-        $return_value = false;
+        $has_valid_roles = false;
     }
 
-    if (!$return_value) {
-        trigger_error('Roles of user with id '.$userId.' is out of sync between DB and Auth0.'.$messageAppendix, E_USER_ERROR);
+    if (!$has_valid_roles) {
+        trigger_error('Roles of user with id '.$userId.' is out of sync between DB and Auth0.'.$messageAppendix, E_USER_WARNING);
     }
 
-    return $return_value;
+    return $has_valid_attributes && $has_valid_roles;
 }
 
 /**

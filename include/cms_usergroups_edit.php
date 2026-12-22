@@ -94,7 +94,7 @@ if ($_SESSION['user']['is_admin'] || $_SESSION['usergroup']['userlevel'] > db_va
 
     addfield('select', $translate['cms_users_access'], 'cms_functions', ['tab' => 'general', 'multiple' => true, 'query' => '
 	SELECT 
-		a.id AS value, a.title_en AS label, IF(x.cms_usergroups_id IS NOT NULL, 1,0) AS selected 
+		a.id AS value, REGEXP_REPLACE(a.title_en, "<[^>]+>", "") AS label, IF(x.cms_usergroups_id IS NOT NULL, 1,0) AS selected 
 	FROM cms_functions AS a 
 	LEFT OUTER JOIN cms_usergroups_functions AS x ON a.id = x.cms_functions_id AND x.cms_usergroups_id = '.intval($id).'
 	LEFT OUTER JOIN cms_usergroups_functions AS y ON a.id = y.cms_functions_id 

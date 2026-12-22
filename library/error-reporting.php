@@ -2,8 +2,10 @@
 
 use OpenCensus\Trace\Tracer;
 
-// report errors, but ignore E_STRICT and E_NOTICE
-error_reporting(E_ALL & ~E_NOTICE & ~E_STRICT & ~E_WARNING);
+// report errors, but ignore notices, warnings and deprecations
+// (E_STRICT is not used anymore since PHP 8.0 and its constant is deprecated in PHP 8.4;
+// deprecations are excluded so third-party libraries don't flood Sentry)
+error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 
 // this behaviour is disabled by default, but can be turned
 // on if you want to see the warnings

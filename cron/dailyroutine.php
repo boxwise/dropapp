@@ -89,7 +89,7 @@ if ('auth0_inactive_users' === $_GET['action'] || 'auth0_active_users' === $_GET
     $db_users = db_query($query);
     while ($db_user = db_fetch($db_users)) {
         isUserInSyncWithAuth0($db_user['id']);
-        usleep(500000);
+        usleep(250000);
     }
 }
 
@@ -100,7 +100,7 @@ if ('auth0_check_synk' === $_GET['action']) {
     $users = getAllUsers($query);
     foreach ($users as $user) {
         if (!in_array($user['email'], $db_users)) {
-            trigger_error('Not-Blocked User with id '.$user['user_id'].' exists in Auth0, but not in DB.', E_USER_ERROR);
+            trigger_error('Not-Blocked User with id '.$user['user_id'].' exists in Auth0, but not in DB.', E_USER_WARNING);
         }
     }
 }

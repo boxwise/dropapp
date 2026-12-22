@@ -11,17 +11,23 @@ services:
     ports:
       - "9906:3306"
   web:
-    build: .docker/php 
+    build:
+      context: .
+      dockerfile: .docker/php/Dockerfile
     depends_on:
       - db_mysql
     volumes:
+      - /var/www/html/vendor
       - .:/var/www/html/
       - ./.docker/php/dropapp.conf:/etc/apache2/sites-available/000-default.conf
       - ./.docker/php/xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
       - ./.docker/php/error_reporting.ini:/usr/local/etc/php/conf.d/error_reporting.ini
     ports:
       - "8100:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
+      # XDEBUG_CONFIG: remote_host=172.20.0.1
       # set to empty, so we don't initialize GCP specific config
       # as we have no auth set locally
       GOOGLE_CLOUD_PROJECT: 
