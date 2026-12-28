@@ -124,12 +124,12 @@ needed to lock down this version. Otherwise, this error happens:
 - **Usage**: HTTP client for Auth0 SDK
 - **Evidence**: Used in `library/lib/auth0.php` as `MultiCurl` HTTP client
 
-#### **nyholm/psr7** - `^1.4`
+#### **guzzlehttp/psr7** - `^2.8`
 
 - **Status**: ✅ **USED FOR AUTH0**
 - **Purpose**: PSR-7 HTTP message implementation
 - **Usage**: HTTP message factory for Auth0 SDK
-- **Evidence**: Used in `library/lib/auth0.php` as `Psr17Factory`
+- **Evidence**: Used in `library/lib/auth0.php` as `HttpFactory`
 
 ### ❓ **Unclear/Potentially Unused Packages**
 
