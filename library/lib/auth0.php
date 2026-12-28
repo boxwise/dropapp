@@ -7,7 +7,7 @@ use Auth0\SDK\Exception\Auth0Exception;
 use Auth0\SDK\Store\SessionStore;
 use Auth0\SDK\Utility\HttpResponse;
 use Buzz\Client\MultiCurl;
-use Nyholm\Psr7\Factory\Psr17Factory;
+use GuzzleHttp\Psr7\HttpFactory;
 
 /**
  * Getting Auth0 configurations.
@@ -16,7 +16,7 @@ use Nyholm\Psr7\Factory\Psr17Factory;
  */
 function getAuth0SdkConfiguration(mixed $settings, $apiCall = false)
 {
-    $Psr17Library = new Psr17Factory();
+    $Psr17Library = new HttpFactory();
     $Psr18Library = new MultiCurl($Psr17Library);
 
     // in the auth0 php sdk 8 configration pass as class
