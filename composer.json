@@ -17,7 +17,7 @@
         "steampixel/simple-php-router": "^0.7.2",
         "guzzlehttp/guzzle": "^7.3",
         "endroid/qr-code": "6.0.9",
-        "sentry/sentry": "^4.39",
+        "sentry/sentry": "^5.0",
         "php-http/curl-client": "^2.4",
         "google/cloud-error-reporting": "^0.22",
         "google/cloud-datastore": "^1.32",
